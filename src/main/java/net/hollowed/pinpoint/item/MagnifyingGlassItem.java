@@ -4,6 +4,7 @@ import joptsimple.internal.Strings;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.ModMetadata;
+import net.hollowed.pinpoint.index.PinpointSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -12,6 +13,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPosition
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -51,9 +53,26 @@ public class MagnifyingGlassItem extends Item {
 
     @Override
     public @NonNull InteractionResult use(@NonNull Level level, @NonNull Player player, @NonNull InteractionHand hand) {
-        player.startUsingItem(hand);
-        return InteractionResult.CONSUME;
+        player.playSound(PinpointSounds.MAGNIFYING_GLASS_USE, 0.9F, 0.8F + (float) (0.2 * Math.random()));
+        player.awardStat(Stats.ITEM_USED.get(this));
+        return ItemUtils.startUsingInstantly(level, player, hand);
     }
+
+    public @NonNull ItemStack finishUsingItem(final @NonNull ItemStack itemStack, final @NonNull Level level, final @NonNull LivingEntity entity) {
+        this.stopUsing(entity);
+        return itemStack;
+    }
+
+    public boolean releaseUsing(final @NonNull ItemStack itemStack, final @NonNull Level level, final @NonNull LivingEntity entity, final int remainingTime) {
+        this.stopUsing(entity);
+        return true;
+    }
+
+    private void stopUsing(final LivingEntity entity) {
+        entity.playSound(PinpointSounds.MAGNIFYING_GLASS_STOP_USING, 0.7F, 0.9F + (float) (0.2 * Math.random()));
+    }
+
+    // Tooltip code
 
     public static void renderTooltip(GuiGraphicsExtractor graphics, int screenWidth, int screenHeight) {
         Minecraft client = Minecraft.getInstance();

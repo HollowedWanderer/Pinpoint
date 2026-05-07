@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.hollowed.pinpoint.index.PinpointItems;
 import net.hollowed.pinpoint.index.PinpointLootTableModifiers;
+import net.hollowed.pinpoint.index.PinpointSounds;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -37,6 +38,7 @@ public class Pinpoint implements ModInitializer {
 
 		PinpointItems.initialize();
 		PinpointLootTableModifiers.initialize();
+		PinpointSounds.initialize();
 
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, PINPOINT_GROUP_KEY, PINPOINT_GROUP);
 

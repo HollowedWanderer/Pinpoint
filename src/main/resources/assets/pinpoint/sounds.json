@@ -1,0 +1,14 @@
+{
+  "item.magnifying_glass.use": {
+    "subtitle": "subtitles.pinpoint.magnifying_glass_use",
+    "sounds": [
+      "pinpoint:magnifying_glass_use"
+    ]
+  },
+  "item.magnifying_glass.stop_using": {
+    "subtitle": "subtitles.pinpoint.magnifying_glass_stop_using",
+    "sounds": [
+      "pinpoint:magnifying_glass_stop_using"
+    ]
+  }
+}
