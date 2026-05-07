@@ -1,0 +1,41 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "pinpoint:item/magnifying_glass"
+    },
+    "on_true": {
+      "type": "minecraft:select",
+      "cases": [
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "pinpoint:item/magnifying_glass_using"
+          },
+          "when": [
+            "thirdperson_righthand",
+            "thirdperson_lefthand",
+            "head",
+            "none",
+            "gui",
+            "ground",
+            "fixed"
+          ]
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "pinpoint:item/magnifying_glass_using_first_person"
+          },
+          "when": [
+            "firstperson_righthand",
+            "firstperson_lefthand"
+          ]
+        }
+      ],
+      "property": "minecraft:display_context"
+    },
+    "property": "minecraft:using_item"
+  }
+}

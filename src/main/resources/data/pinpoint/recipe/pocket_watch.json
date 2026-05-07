@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:clock",
+    "pinpoint:sepia_ink"
+  ],
+  "result": {
+    "id": "pinpoint:pocket_watch",
+    "count": 1
+  }
+}

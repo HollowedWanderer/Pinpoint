@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:amethyst_shard",
+    "X": "minecraft:copper_ingot",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " # ",
+    " X ",
+    " S "
+  ],
+  "result": {
+    "id": "pinpoint:magnifying_glass"
+  }
+}

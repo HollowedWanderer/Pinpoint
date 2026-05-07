@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "pinpoint:item/pocket_watch_09"
+  }
+}
