@@ -1,0 +1,46 @@
+{
+  "tints": {
+    "minecraft:beach": "f2d4a0",
+    "minecraft:desert": "f2e4a0",
+    "minecraft:badlands": "ec732a",
+    "minecraft:eroded_badlands": "ec732a",
+    "minecraft:wooded_badlands": "ec732a",
+    "minecraft:river": "3f55fa",
+    "minecraft:ocean": "3f55fa",
+    "minecraft:deep_ocean": "3f55fa",
+    "minecraft:cold_ocean": "372bf6",
+    "minecraft:deep_cold_ocean": "372bf6",
+    "minecraft:frozen_river": "738cf9",
+    "minecraft:frozen_ocean": "738cf9",
+    "minecraft:deep_frozen_ocean": "738cf9",
+    "minecraft:lukewarm_ocean": "2b7fb9",
+    "minecraft:deep_lukewarm_ocean": "2b7fb9",
+    "minecraft:warm_ocean": "2bacb9",
+    "minecraft:cherry_grove": "ff8abc",
+    "minecraft:ice_spikes": "73b3f9",
+    "minecraft:snowy_plains": "dbeff2",
+    "minecraft:snowy_beach": "dbeff2",
+    "minecraft:snowy_slopes": "dbeff2",
+    "minecraft:frozen_peaks": "738cf9",
+    "minecraft:snowy_taiga": "7fd3b7",
+    "minecraft:snowy_grove": "7fd3b7",
+    "minecraft:jagged_peaks": "9da8a9",
+    "minecraft:stony_peaks": "999999",
+    "minecraft:stony_shore": "999999",
+    "minecraft:mushroom_fields": "a57c8a",
+
+    "minecraft:nether_wastes": "7b2521",
+    "minecraft:crimson_forest": "ad1515",
+    "minecraft:warped_forest": "169c81",
+    "minecraft:soul_sand_valley": "463328",
+    "minecraft:basalt_deltas": "565057",
+
+    "minecraft:the_end": "aaa284",
+    "minecraft:end_barrens": "aaa284",
+    "minecraft:end_midlands": "aaa284",
+    "minecraft:end_highlands": "aaa284",
+    "minecraft:small_end_islands": "aaa284",
+
+    "minecraft:the_void": "5f3471"
+  }
+}

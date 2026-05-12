@@ -3,6 +3,7 @@
   "package": "net.hollowed.pinpoint.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "GlobeHitMixin"
   ],
   "injectors": {
     "defaultRequire": 1

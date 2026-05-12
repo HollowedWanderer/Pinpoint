@@ -1,4 +1,4 @@
-package net.hollowed.pinpoint.item;
+package net.hollowed.pinpoint.items;
 
 import joptsimple.internal.Strings;
 import net.fabricmc.loader.api.FabricLoader;

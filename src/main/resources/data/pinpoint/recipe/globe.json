@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "equipment",
+  "input": "pinpoint:antique_globe",
+  "material": "#minecraft:dyes",
+  "material_count": 8,
+  "result": {
+    "id": "pinpoint:globe",
+    "count": 1
+  }
+}

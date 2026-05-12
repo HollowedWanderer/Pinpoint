@@ -1,4 +1,4 @@
-package net.hollowed.pinpoint.item;
+package net.hollowed.pinpoint.items;
 
 import net.hollowed.pinpoint.index.PinpointItems;
 import net.minecraft.network.chat.Component;

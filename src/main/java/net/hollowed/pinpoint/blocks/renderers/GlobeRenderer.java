@@ -1,0 +1,88 @@
+package net.hollowed.pinpoint.blocks.renderers;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.hollowed.pinpoint.Pinpoint;
+import net.hollowed.pinpoint.blocks.GlobeBlock;
+import net.hollowed.pinpoint.blocks.entities.GlobeBlockEntity;
+import net.hollowed.pinpoint.index.PinpointBlocks;
+import net.hollowed.pinpoint.index.PinpointModelLayers;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.geom.*;
+import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+
+@Environment(EnvType.CLIENT)
+public class GlobeRenderer implements BlockEntityRenderer<@NotNull GlobeBlockEntity, @NotNull GlobeRenderState> {
+
+    private final ModelPart base;
+    private final ModelPart globe;
+
+    private final RenderType GLOBE_RENDER_TYPE = RenderTypes.entityCutout(Pinpoint.id("textures/block/globe.png"));
+    private final RenderType ANTIQUE_GLOBE_RENDER_TYPE = RenderTypes.entityCutout(Pinpoint.id("textures/block/antique_globe.png"));
+
+    public GlobeRenderer(final BlockEntityRendererProvider.Context context) {
+        this(context.entityModelSet());
+    }
+
+    public GlobeRenderer(final EntityModelSet entityModelSet) {
+        ModelPart baseRoot = entityModelSet.bakeLayer(PinpointModelLayers.GLOBE);
+        this.base = baseRoot.getChild("base");
+        this.globe = baseRoot.getChild("globe");
+    }
+
+    @Override
+    public @NotNull GlobeRenderState createRenderState() {
+        return new GlobeRenderState();
+    }
+
+    @Override
+    @SuppressWarnings("DataFlowIssue")
+    public void extractRenderState(@NotNull GlobeBlockEntity blockEntity, @NotNull GlobeRenderState state, float partialTicks, @NonNull Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+        BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
+        state.yaw = blockEntity.getRotation(partialTicks);
+        state.itemStack = blockEntity.getItem(0);
+    }
+
+    @Override
+    public void submit(@NotNull GlobeRenderState state, @NonNull PoseStack poseStack, @NonNull SubmitNodeCollector submitNodeCollector, @NonNull CameraRenderState camera) {
+        Level level = Minecraft.getInstance().level;
+        if (level != null) {
+            BlockState blockState = level.getBlockState(state.blockPos);
+            RenderType localRenderType = blockState.is(PinpointBlocks.ANTIQUE_GLOBE) ? ANTIQUE_GLOBE_RENDER_TYPE : GLOBE_RENDER_TYPE;
+
+            poseStack.pushPose();
+            poseStack.translate(0.5, 1.5, 0.5);
+            poseStack.mulPose(Axis.XP.rotationDegrees(180));
+            poseStack.mulPose(Axis.YP.rotationDegrees(180));
+
+            poseStack.mulPose(Axis.YP.rotationDegrees(blockState.getValue(GlobeBlock.FACING).toYRot()));
+
+            poseStack.pushPose();
+            poseStack.translate(0, 0.84625, 0);
+            poseStack.mulPose(Axis.ZP.rotationDegrees(23.5F));
+            poseStack.mulPose(Axis.YP.rotationDegrees(90 - state.yaw + 180));
+            poseStack.translate(0, -0.85, 0);
+            submitNodeCollector.submitModelPart(this.globe, poseStack, localRenderType, state.lightCoords, OverlayTexture.NO_OVERLAY, null, false, state.itemStack.hasFoil());
+            poseStack.popPose();
+
+            submitNodeCollector.submitModelPart(this.base, poseStack, localRenderType, state.lightCoords, OverlayTexture.NO_OVERLAY, null, false, state.itemStack.hasFoil());
+            poseStack.popPose();
+        }
+    }
+}

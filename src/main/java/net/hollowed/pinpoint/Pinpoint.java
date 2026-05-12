@@ -4,14 +4,15 @@ import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
-import net.hollowed.pinpoint.index.PinpointItems;
-import net.hollowed.pinpoint.index.PinpointLootTableModifiers;
-import net.hollowed.pinpoint.index.PinpointSounds;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.hollowed.pinpoint.util.data.GlobeBiomeTintListener;
+import net.hollowed.pinpoint.index.*;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import org.slf4j.Logger;
@@ -37,8 +38,13 @@ public class Pinpoint implements ModInitializer {
 		LOGGER.info("*Points to your pins*");
 
 		PinpointItems.initialize();
+		PinpointBlocks.initialize();
+		PinpointBlockEntities.initialize();
 		PinpointLootTableModifiers.initialize();
 		PinpointSounds.initialize();
+		PinpointComponents.initialize();
+
+		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(id("globe_biome_tints"), new GlobeBiomeTintListener());
 
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, PINPOINT_GROUP_KEY, PINPOINT_GROUP);
 
@@ -47,6 +53,20 @@ public class Pinpoint implements ModInitializer {
 			tab.accept(PinpointItems.CARDINAL_COMPASS);
 			tab.accept(PinpointItems.POCKET_WATCH);
 			tab.accept(PinpointItems.MAGNIFYING_GLASS);
+			tab.accept(PinpointItems.GLOBE);
+			tab.accept(PinpointItems.ANTIQUE_GLOBE);
 		});
+	}
+
+	public static int hexToDecimal(String hexCode) {
+		int intValue = 0;
+		if (hexCode != null && hexCode.length() == 6) {
+			try {
+				intValue = Integer.parseInt(hexCode, 16);
+			} catch (NumberFormatException e) {
+				System.err.println("Invalid hexadecimal string format: " + e.getMessage());
+			}
+		}
+		return intValue;
 	}
 }

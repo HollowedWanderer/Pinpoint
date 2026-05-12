@@ -1,7 +1,7 @@
 package net.hollowed.pinpoint.mixin;
 
 import net.hollowed.pinpoint.index.PinpointItems;
-import net.hollowed.pinpoint.item.MagnifyingGlassItem;
+import net.hollowed.pinpoint.items.MagnifyingGlassItem;
 import net.minecraft.client.player.AbstractClientPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

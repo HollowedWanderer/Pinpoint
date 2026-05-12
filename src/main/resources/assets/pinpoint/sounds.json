@@ -10,5 +10,17 @@
     "sounds": [
       "pinpoint:magnifying_glass_stop_using"
     ]
+  },
+  "block.globe.spin": {
+    "subtitle": "subtitles.pinpoint.globe_spin",
+    "sounds": [
+      "pinpoint:globe_spin"
+    ]
+  },
+  "block.globe.hit": {
+    "subtitle": "subtitles.pinpoint.globe_hit",
+    "sounds": [
+      "pinpoint:globe_hit"
+    ]
   }
 }

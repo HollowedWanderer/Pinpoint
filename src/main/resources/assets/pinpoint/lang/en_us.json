@@ -6,6 +6,12 @@
   "item.pinpoint.pocket_watch": "Pocket Watch",
   "item.pinpoint.magnifying_glass": "Magnifying Glass",
 
+  "block.pinpoint.globe": "Globe",
+  "block.pinpoint.antique_globe": "Antique Globe",
+
   "subtitles.pinpoint.magnifying_glass_use": "Magnifying Glass magnifies",
-  "subtitles.pinpoint.magnifying_glass_stop_using": "Magnifying Glass demagnifies"
+  "subtitles.pinpoint.magnifying_glass_stop_using": "Magnifying Glass demagnifies",
+  "subtitles.pinpoint.globe_spin": "Globe spins",
+  "subtitles.pinpoint.globe_hit": "Globe bonks"
+
 }

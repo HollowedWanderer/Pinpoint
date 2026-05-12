@@ -1,4 +1,4 @@
-package net.hollowed.pinpoint.item.property;
+package net.hollowed.pinpoint.items.property;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;

@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "pinpoint:globe"
+  },
+  "max_uses": 12.0,
+  "reputation_discount": 0.2,
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 32.0
+  },
+  "xp": 20.0
+}

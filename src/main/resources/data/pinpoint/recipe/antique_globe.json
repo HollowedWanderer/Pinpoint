@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "equipment",
+  "input": "pinpoint:globe",
+  "material": "pinpoint:sepia_ink",
+  "material_count": 1,
+  "result": {
+    "id": "pinpoint:antique_globe",
+    "count": 1
+  }
+}
