@@ -16,8 +16,8 @@ import java.util.function.Function;
 
 public interface PinpointItems {
 
-    Item CARDINAL_COMPASS = register("cardinal_compass", properties -> new Item(properties.stacksTo(1)));
-    Item POCKET_WATCH = register("pocket_watch", properties -> new PocketWatchItem(properties.stacksTo(1)));
+    Item CARDINAL_COMPASS = register("cardinal_compass", Item::new);
+    Item POCKET_WATCH = register("pocket_watch", PocketWatchItem::new);
     Item SEPIA_INK = register("sepia_ink", Item::new);
     Item MAGNIFYING_GLASS = register("magnifying_glass", properties -> new MagnifyingGlassItem(properties.stacksTo(1)));
 
@@ -38,6 +38,8 @@ public interface PinpointItems {
             .rarity(Rarity.UNCOMMON)
             .enchantable(18)
     ));
+
+    Item ATLAS = register("atlas", properties -> new Item(properties.stacksTo(1)));
 
     static Item register(String id, Function<Item.Properties, Item> factory) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Pinpoint.id(id));

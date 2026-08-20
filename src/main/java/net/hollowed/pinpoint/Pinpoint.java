@@ -49,6 +49,7 @@ public class Pinpoint implements ModInitializer {
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, PINPOINT_GROUP_KEY, PINPOINT_GROUP);
 
 		CreativeModeTabEvents.modifyOutputEvent(PINPOINT_GROUP_KEY).register(tab -> {
+			tab.accept(PinpointItems.ATLAS);
 			tab.accept(PinpointItems.SEPIA_INK);
 			tab.accept(PinpointItems.CARDINAL_COMPASS);
 			tab.accept(PinpointItems.POCKET_WATCH);

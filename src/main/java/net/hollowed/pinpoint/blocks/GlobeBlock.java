@@ -3,6 +3,8 @@ package net.hollowed.pinpoint.blocks;
 import com.mojang.serialization.MapCodec;
 import net.hollowed.pinpoint.Pinpoint;
 import net.hollowed.pinpoint.blocks.entities.GlobeBlockEntity;
+import net.hollowed.pinpoint.index.PinpointComponents;
+import net.hollowed.pinpoint.items.components.GlobeComponent;
 import net.hollowed.pinpoint.util.data.GlobeBiomeTintListener;
 import net.hollowed.pinpoint.index.PinpointBlockEntities;
 import net.hollowed.pinpoint.index.PinpointBlockProperties;
@@ -79,7 +81,10 @@ public class GlobeBlock extends BaseEntityBlock implements EntityBlock, SimpleWa
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
         boolean waterlogged = fluidState.getType() == Fluids.WATER;
-        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection()).setValue(WATERLOGGED, waterlogged);
+        return this.defaultBlockState()
+                .setValue(FACING, context.getHorizontalDirection())
+                .setValue(WATERLOGGED, waterlogged)
+                .setValue(ROTATION, context.getItemInHand().getOrDefault(PinpointComponents.GLOBE, new GlobeComponent(0, 0, 0, false)).face());
     }
 
     @Override

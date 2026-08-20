@@ -3,7 +3,9 @@ package net.hollowed.pinpoint.blocks.entities;
 import net.hollowed.pinpoint.Pinpoint;
 import net.hollowed.pinpoint.blocks.GlobeBlock;
 import net.hollowed.pinpoint.index.PinpointBlockEntities;
+import net.hollowed.pinpoint.index.PinpointComponents;
 import net.hollowed.pinpoint.index.PinpointSounds;
+import net.hollowed.pinpoint.items.components.GlobeComponent;
 import net.hollowed.pinpoint.util.interfaces.ImplementedInventory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -43,6 +45,10 @@ public class GlobeBlockEntity extends BlockEntity implements ImplementedInventor
             for (ItemStack stack : items) {
                 if (!stack.isEmpty()) {
                     items.set(0, ItemStack.EMPTY);
+                    GlobeComponent globeComponent = stack.get(PinpointComponents.GLOBE);
+                    if (globeComponent != null) {
+                        stack.set(PinpointComponents.GLOBE, new GlobeComponent(0, 0, globeComponent.face(), globeComponent.antique()));
+                    }
                     ItemEntity itemEntity = new ItemEntity(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), stack);
                     if (drop) level.addFreshEntity(itemEntity);
                 }
