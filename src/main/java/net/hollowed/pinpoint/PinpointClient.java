@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.hollowed.pinpoint.blocks.models.GlobeModel;
 import net.hollowed.pinpoint.blocks.renderers.GlobeRenderer;
 import net.hollowed.pinpoint.index.PinpointBlockEntities;
-import net.hollowed.pinpoint.index.PinpointItems;
+import net.hollowed.pinpoint.index.PinpointComponents;
 import net.hollowed.pinpoint.index.PinpointModelLayers;
 import net.hollowed.pinpoint.items.property.CardinalCompassAngle;
 import net.hollowed.pinpoint.items.renderers.GlobeSpecialRenderer;
@@ -31,7 +31,7 @@ public class PinpointClient implements ClientModInitializer {
         ItemTooltipCallback.EVENT.register((stack, _, _, lines) -> {
             Level level = Minecraft.getInstance().level;
             if (level != null) {
-                if (stack.is(PinpointItems.POCKET_WATCH)) {
+                if (stack.has(PinpointComponents.DISPLAY_TIME)) {
                     long time = ((level.getOverworldClockTime() + 5000) % 12000) + 1000;
                     long hours = time / 1000;
                     long minutes = (time % 1000) * 60 / 1000;

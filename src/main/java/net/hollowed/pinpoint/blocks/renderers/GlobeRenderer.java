@@ -7,6 +7,7 @@ import net.fabricmc.api.Environment;
 import net.hollowed.pinpoint.Pinpoint;
 import net.hollowed.pinpoint.blocks.GlobeBlock;
 import net.hollowed.pinpoint.blocks.entities.GlobeBlockEntity;
+import net.hollowed.pinpoint.index.PinpointBlockTags;
 import net.hollowed.pinpoint.index.PinpointBlocks;
 import net.hollowed.pinpoint.index.PinpointModelLayers;
 import net.minecraft.client.Minecraft;
@@ -20,10 +21,12 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.joml.Matrix4f;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -33,8 +36,11 @@ public class GlobeRenderer implements BlockEntityRenderer<@NotNull GlobeBlockEnt
     private final ModelPart base;
     private final ModelPart globe;
 
-    private final RenderType GLOBE_RENDER_TYPE = RenderTypes.entityCutout(Pinpoint.id("textures/block/globe.png"));
-    private final RenderType ANTIQUE_GLOBE_RENDER_TYPE = RenderTypes.entityCutout(Pinpoint.id("textures/block/antique_globe.png"));
+    private final Identifier GLOBE_TEXTURE = Pinpoint.id("textures/block/globe.png");
+    private final Identifier ANTIQUE_GLOBE_TEXTURE = Pinpoint.id("textures/block/antique_globe.png");
+
+    private final RenderType GLOBE_RENDER_TYPE = RenderTypes.entityCutout(GLOBE_TEXTURE);
+    private final RenderType ANTIQUE_GLOBE_RENDER_TYPE = RenderTypes.entityCutout(ANTIQUE_GLOBE_TEXTURE);
 
     public GlobeRenderer(final BlockEntityRendererProvider.Context context) {
         this(context.entityModelSet());
@@ -52,7 +58,6 @@ public class GlobeRenderer implements BlockEntityRenderer<@NotNull GlobeBlockEnt
     }
 
     @Override
-    @SuppressWarnings("DataFlowIssue")
     public void extractRenderState(@NotNull GlobeBlockEntity blockEntity, @NotNull GlobeRenderState state, float partialTicks, @NonNull Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
         state.yaw = blockEntity.getRotation(partialTicks);
@@ -64,24 +69,29 @@ public class GlobeRenderer implements BlockEntityRenderer<@NotNull GlobeBlockEnt
         Level level = Minecraft.getInstance().level;
         if (level != null) {
             BlockState blockState = level.getBlockState(state.blockPos);
+            if (!blockState.is(PinpointBlockTags.GLOBES)) return;
+
             RenderType localRenderType = blockState.is(PinpointBlocks.ANTIQUE_GLOBE) ? ANTIQUE_GLOBE_RENDER_TYPE : GLOBE_RENDER_TYPE;
+            Identifier localTexture = blockState.is(PinpointBlocks.ANTIQUE_GLOBE) ? ANTIQUE_GLOBE_TEXTURE : GLOBE_TEXTURE;
 
             poseStack.pushPose();
             poseStack.translate(0.5, 1.5, 0.5);
-            poseStack.mulPose(Axis.XP.rotationDegrees(180));
-            poseStack.mulPose(Axis.YP.rotationDegrees(180));
+            poseStack.mulPose(Axis.XP.rotationDegrees(180).get(new Matrix4f()));
+            poseStack.mulPose(Axis.YP.rotationDegrees(180).get(new Matrix4f()));
 
-            poseStack.mulPose(Axis.YP.rotationDegrees(blockState.getValue(GlobeBlock.FACING).toYRot()));
+            poseStack.mulPose(Axis.YP.rotationDegrees(blockState.getValue(GlobeBlock.FACING).toYRot()).get(new Matrix4f()));
 
             poseStack.pushPose();
             poseStack.translate(0, 0.84625, 0);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(23.5F));
-            poseStack.mulPose(Axis.YP.rotationDegrees(90 - state.yaw + 180));
+            poseStack.mulPose(Axis.ZP.rotationDegrees(23.5F).get(new Matrix4f()));
+            poseStack.mulPose(Axis.YP.rotationDegrees(90 - state.yaw + 180).get(new Matrix4f()));
             poseStack.translate(0, -0.85, 0);
-            submitNodeCollector.submitModelPart(this.globe, poseStack, localRenderType, state.lightCoords, OverlayTexture.NO_OVERLAY, null, false, state.itemStack.hasFoil());
+            submitNodeCollector.submitModelPart(this.globe, poseStack, localRenderType, state.lightCoords, OverlayTexture.NO_OVERLAY, null, 0xFFFFFFFF, 0);
+            if (state.itemStack.hasFoil()) submitNodeCollector.submitModelPart(this.globe, poseStack, RenderTypes.armorCutoutNoCullGlint(localTexture), state.lightCoords, OverlayTexture.NO_OVERLAY, null, 0xFFFFFFFF, 0);
             poseStack.popPose();
 
-            submitNodeCollector.submitModelPart(this.base, poseStack, localRenderType, state.lightCoords, OverlayTexture.NO_OVERLAY, null, false, state.itemStack.hasFoil());
+            submitNodeCollector.submitModelPart(this.base, poseStack, localRenderType, state.lightCoords, OverlayTexture.NO_OVERLAY, null, 0xFFFFFFFF, 0);
+            if (state.itemStack.hasFoil()) submitNodeCollector.submitModelPart(this.base, poseStack, RenderTypes.armorCutoutNoCullGlint(localTexture), state.lightCoords, OverlayTexture.NO_OVERLAY, null, 0xFFFFFFFF, 0);
             poseStack.popPose();
         }
     }

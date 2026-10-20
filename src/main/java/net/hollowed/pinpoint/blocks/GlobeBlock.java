@@ -1,6 +1,5 @@
 package net.hollowed.pinpoint.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.hollowed.pinpoint.Pinpoint;
 import net.hollowed.pinpoint.blocks.entities.GlobeBlockEntity;
 import net.hollowed.pinpoint.index.PinpointComponents;
@@ -19,6 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -46,7 +46,6 @@ import org.jspecify.annotations.Nullable;
 
 public class GlobeBlock extends BaseEntityBlock implements EntityBlock, SimpleWaterloggedBlock {
 
-    public static final MapCodec<GlobeBlock> CODEC = simpleCodec(GlobeBlock::new);
     public static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 15, 13);
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final IntegerProperty ROTATION = PinpointBlockProperties.ROTATION_4;
@@ -96,9 +95,9 @@ public class GlobeBlock extends BaseEntityBlock implements EntityBlock, SimpleWa
     }
 
     @Override
-    protected void spawnDestroyParticles(@NonNull Level level, @NonNull Player player, @NonNull BlockPos pos, @NonNull BlockState state) {
-        super.spawnDestroyParticles(level, player, pos, state);
-        if (level.getBlockEntity(pos) instanceof GlobeBlockEntity globeBlockEntity) {
+    public void spawnDestroyByEntityParticles(@NonNull Level level, @Nullable Entity entity, @NonNull BlockPos pos, @NonNull BlockState state) {
+        super.spawnDestroyByEntityParticles(level, entity, pos, state);
+        if (level.getBlockEntity(pos) instanceof GlobeBlockEntity globeBlockEntity && entity instanceof Player player) {
             globeBlockEntity.drops(!player.isCreative());
         }
     }
@@ -135,11 +134,6 @@ public class GlobeBlock extends BaseEntityBlock implements EntityBlock, SimpleWa
     @Override
     protected @NonNull VoxelShape getShape(@NonNull BlockState state, @NonNull BlockGetter level, @NonNull BlockPos pos, @NonNull CollisionContext context) {
         return SHAPE;
-    }
-
-    @Override
-    protected @NonNull MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

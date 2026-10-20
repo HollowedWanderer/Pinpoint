@@ -131,7 +131,7 @@ public class MagnifyingGlassItem extends Item {
         int posX = (int) ((double) screenWidth / 2 - (double) textWidth / 2) - 11;
         int posY = screenHeight / 2 - 42;
 
-        graphics.tooltip(client.font, components, posX, posY, DefaultTooltipPositioner.INSTANCE, Items.GRASS_BLOCK.getDefaultInstance().get(DataComponents.TOOLTIP_STYLE));
+        graphics.tooltip(client.font, components, posX, posY, DefaultTooltipPositioner.INSTANCE, Items.GRASS_BLOCK.getDefaultInstance().get(DataComponents.TOOLTIP_STYLE), false);
 
     }
 
@@ -164,6 +164,6 @@ public class MagnifyingGlassItem extends Item {
         int posX = (int) ((double) screenWidth / 2 - (double) textWidth / 2) - 11;
         int posY = screenHeight / 2 - lines.size() * 10 / 2 - 32;
 
-        graphics.tooltip(client.font, components, posX, posY, DefaultTooltipPositioner.INSTANCE, itemStack.get(DataComponents.TOOLTIP_STYLE));
+        graphics.tooltip(client.font, components, posX, posY, DefaultTooltipPositioner.INSTANCE, itemStack.get(DataComponents.TOOLTIP_STYLE), false);
     }
 }
